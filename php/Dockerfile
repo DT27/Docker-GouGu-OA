@@ -24,6 +24,6 @@ RUN apk --no-cache add tzdata \
     && cp "/usr/share/zoneinfo/$TZ" /etc/localtime \
     && echo "$TZ" > /etc/timezone
 
-RUN apk --no-cache add shadow && usermod -u 1000 www-data && groupmod -g 1000 www-data
+RUN apk --no-cache add shadow && usermod -u ${WWW_DATA_UID} www-data && groupmod -g ${WWW_DATA_UID} www-data
 
 WORKDIR /var/www/html

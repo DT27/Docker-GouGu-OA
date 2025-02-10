@@ -41,6 +41,6 @@ logs:
 	@docker-compose logs -f
 
 resetOwner:
-	@$(shell chown -Rf $(SUDO_USER):$(shell id -g -n $(SUDO_USER)) $(MYSQL_DUMPS_DIR) "$(shell pwd)/etc/ssl" "$(shell pwd)/web" 2> /dev/null)
+	@$(shell chown -Rf $(WWW_DATA_UID):$(shell id -g -n $(WWW_DATA_UID)) $(MYSQL_DUMPS_DIR) "$(shell pwd)/etc/ssl" "$(shell pwd)/web" 2> /dev/null)
 
 .PHONY: clean init
