@@ -26,7 +26,11 @@ composer-up:
 	@docker exec -i php composer install
 
 docker-start: init
-	@git clone https://gitee.com/gougucms/office.git web
+	@mkdir web
+	@tar -xzf releases/office-v5.6.8.tar.gz -C web
+	@mv web/office-v5.6.8/* web/
+	@mv web/office-v5.6.8/.[^.]* web/
+	@rm -rf web/office-v5.6.8
 	@docker-compose up -d
 
 docker-stop:
