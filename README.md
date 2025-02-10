@@ -60,7 +60,7 @@ ___
 1. 获取项目文件
 
     ```sh
-    git clone https://github.com/dt27/docker-gouwuoa.git
+    git clone https://gitee.com/dt27/Docker-GouGu-OA.git
     ```
 
 2. 修改网站端口及数据库配置
