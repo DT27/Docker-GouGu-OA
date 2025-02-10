@@ -1,0 +1,20 @@
+# Global
+.*.swp
+.DS_Store
+
+# Application
+web/
+data/
+log/
+
+# PHPStorm
+.idea/
+
+# Netbeans
+nbproject/
+
+# VSCode
+.vscode/
+
+# SSL Certs
+etc/ssl/
