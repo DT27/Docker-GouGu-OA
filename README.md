@@ -81,7 +81,7 @@ ___
 3. 进入项目目录运行容器
 
     ```sh
-    cd docker-gouwuoa
+    cd Docker-GouGu-OA
     make docker-start
     ```
     >程序会自动从[https://gitee.com/gouguopen/office](https://gitee.com/gouguopen/office)获取勾股OA最新源码。  
