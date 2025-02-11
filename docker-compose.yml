@@ -1,6 +1,6 @@
 services:
     web:
-        image: nginx:alpine
+        image: ${DOCKER_MIRROR}nginx:alpine
         container_name: web
         volumes:
             - "./etc/nginx/default.conf:/etc/nginx/conf.d/default.conf"
@@ -14,6 +14,8 @@ services:
             - NGINX_HOST=${NGINX_HOST}
         command: /bin/sh -c "envsubst '$$NGINX_HOST' < /etc/nginx/conf.d/default.template > /etc/nginx/conf.d/default.conf && nginx -g 'daemon off;'"
         restart: always
+        env_file:
+            - ".env"
         depends_on:
             - php
             - mysqldb
@@ -21,12 +23,15 @@ services:
         build:
             context: ./php
             args: 
-                PHP_IMAGE: php:${PHP_VERSION}-fpm-alpine
+                PHP_IMAGE: ${DOCKER_MIRROR}php:${PHP_VERSION}-fpm-alpine
                 CONTAINER_PACKAGE_URL: ${CONTAINER_PACKAGE_URL}
                 PHP_EXTENSIONS: ${PHP_EXTENSIONS}
                 TZ: ${TZ}
+                WWW_DATA_UID: ${WWW_DATA_UID}
         image: ${IMAGE_NAME}
         container_name: php
+        env_file:
+            - ".env"
         restart: always
         volumes:    
             - "./etc/php/php.ini:/usr/local/etc/php/php.ini"
@@ -34,7 +39,7 @@ services:
             - "./web:/var/www/html"
             - "./log/php:/var/log/php"
     mysqldb:
-        image: mysql:${MYSQL_VERSION}
+        image: ${DOCKER_MIRROR}mysql:${MYSQL_VERSION}
         container_name: ${MYSQL_HOST}
         restart: always
         env_file:
