@@ -137,3 +137,5 @@ docker exec -i php composer install
 
 - [勾股OA办公系统](https://gitee.com/gouguopen/office)
 - [Docker Nginx PHP MySQL](https://github.com/nanoninja/docker-nginx-php-mysql)
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
