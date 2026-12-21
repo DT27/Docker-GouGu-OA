@@ -81,12 +81,12 @@ git clone https://gitee.com/dt27/Docker-GouGu-OA.git
 >MYSQL_DATABASE=oa      数据库名  
 >MYSQL_USER=    oa      数据库用户  
 >MYSQL_PASSWORD=123456  数据库用户密码
-    
+
 
 ### 3. 进入项目目录运行容器
 
 make版与无make版二选一，具体内部执行命令都是一样的。 
- 
+
 #### make版：  
 
 ```sh
